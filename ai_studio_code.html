@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 20th Birthday, Bel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Coming+Soon&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Gaegu:wght@400;700&family=Homemade+Apple&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: 'MyRealHandwriting';
+      src: url('myfont.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #0f0a0b;
+      --paper-antique: #d8c7aa;
+      --paper-light: #e2d4ba;
+      --sticker-edge: #efe4d0;
+      --cream-text: #efe5d3;
+      --ink: #271d17;
+      --ink-soft: #4e3d32;
+      --red: #9e1b2e;
+      --red-soft: #d44d60;
+      --gold: #cfa968;
+      --font-hand: 'MyRealHandwriting', 'Gaegu', 'Coming Soon', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='bgN'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23bgN)' opacity='0.045'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 50% 18%, rgba(118, 22, 38, 0.28) 0%, transparent 58%),
+        radial-gradient(ellipse at 50% 52%, rgba(168, 122, 72, 0.11) 0%, transparent 62%),
+        linear-gradient(180deg, #16090c 0%, #0f0a0b 55%, #12080a 100%);
+      color: var(--cream-text);
+      font-family: var(--font-hand);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .cutout-sticker {
+      filter:
+        drop-shadow(2.5px 0 0 var(--sticker-edge))
+        drop-shadow(-2.5px 0 0 var(--sticker-edge))
+        drop-shadow(0 2.5px 0 var(--sticker-edge))
+        drop-shadow(0 -2.5px 0 var(--sticker-edge))
+        drop-shadow(1.8px 1.8px 0 var(--sticker-edge))
+        drop-shadow(-1.8px -1.8px 0 var(--sticker-edge))
+        drop-shadow(0 8px 14px rgba(0, 0, 0, 0.48));
+    }
+
+    .dust-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .spark {
+      position: absolute;
+      width: 2.5px;
+      height: 2.5px;
+      background: rgba(235, 212, 178, 0.32);
+      border-radius: 50%;
+      animation: floatDust linear infinite;
+    }
+
+    @keyframes floatDust {
+      0% { transform: translateY(105vh); opacity: 0; }
+      20% { opacity: 0.48; }
+      80% { opacity: 0.28; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .music-pill {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 95;
+      background: rgba(20, 12, 13, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(216, 199, 170, 0.28);
+      color: var(--cream-text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-hand);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .music-pill:hover {
+      transform: scale(1.05);
+      border-color: var(--gold);
+    }
+
+    .eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .eq span {
+      width: 2px;
+      height: 4px;
+      background: var(--red-soft);
+      border-radius: 2px;
+    }
+
+    .music-pill.playing .eq span:nth-child(1) { animation: eq 0.8s infinite; }
+    .music-pill.playing .eq span:nth-child(2) { animation: eq 0.6s infinite 0.2s; }
+    .music-pill.playing .eq span:nth-child(3) { animation: eq 0.95s infinite 0.35s; }
+
+    @keyframes eq {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    /* =======================================================
+       INTRO SCREEN: "BEL, LOOK! GIFT OH" + PLUSHIE
+    ======================================================= */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: radial-gradient(circle at center, #250b10 0%, #0f0a0b 72%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      text-align: center;
+      transition: opacity 0.95s ease, visibility 0.95s ease;
+    }
+
+    #intro-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-title {
+      font-family: var(--font-hand);
+      font-size: clamp(2.2rem, 7vw, 3.2rem);
+      color: var(--cream-text);
+      margin-bottom: 10px;
+      letter-spacing: 0.6px;
+    }
+
+    .plushie-stage {
+      position: relative;
+      cursor: pointer;
+      perspective: 900px;
+      margin: 6px 0 12px;
+    }
+
+    .plushie-3d {
+      width: min(290px, 76vw);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.7));
+      animation: plushFloat 3.2s ease-in-out infinite;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .plushie-stage:hover .plushie-3d {
+      transform: translateY(-6px) rotateX(4deg) scale(1.04);
+    }
+
+    @keyframes plushFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+
+    .svg-lid {
+      transform-origin: 185px 180px;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .plushie-stage.opened .svg-lid {
+      transform: translate(26px, -48px) rotate(32deg);
+      opacity: 0;
+    }
+
+    .happy-eyes, .happy-hearts { opacity: 0; transition: opacity 0.35s ease; }
+    .plushie-stage.opened .normal-eyes { opacity: 0; }
+    .plushie-stage.opened .happy-eyes { opacity: 1; }
+    .plushie-stage.opened .happy-hearts {
+      opacity: 1;
+      animation: heartFloat 0.9s ease forwards;
+    }
+
+    @keyframes heartFloat {
+      0% { transform: translateY(8px) scale(0.7); opacity: 0; }
+      100% { transform: translateY(-10px) scale(1.1); opacity: 1; }
+    }
+
+    .tap-hint {
+      font-size: 1.42rem;
+      color: rgba(239, 229, 211, 0.76);
+      margin-top: 4px;
+    }
+
+    /* =======================================================
+       MAIN SCRAPBOOK PAGE
+    ======================================================= */
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1030px;
+      margin: 0 auto;
+      padding: 58px 20px 90px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease 0.25s, transform 1s ease 0.25s;
+    }
+
+    main.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    .minimal-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto 52px;
+      max-width: 300px;
+    }
+
+    .minimal-divider::before,
+    .minimal-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(216, 199, 170, 0.34), transparent);
+    }
+
+    /* -------------------------------------------------------
+       1. TOP HERO DESK
+    ------------------------------------------------------- */
+    .hero-desk {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 56px 0 48px;
+      min-height: 360px;
+    }
+
+    .hero-envelope {
+      position: relative;
+      width: min(324px, 78vw);
+      height: 214px;
+      background: #cfc0a4;
+      border-radius: 4px;
+      transform: rotate(-3deg);
+      box-shadow:
+        inset 0 0 34px rgba(56, 34, 16, 0.35),
+        0 26px 55px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-envelope::before {
+      content: "";
+      position: absolute;
+      top: -86px;
+      left: 0;
+      border-left: 162px solid transparent;
+      border-right: 162px solid transparent;
+      border-bottom: 88px solid #bfa988;
+    }
+
+    .hero-card-inside {
+      width: 84%;
+      height: 82%;
+      background: var(--paper-light);
+      border-radius: 3px;
+      transform: translateY(-18px) rotate(1.5deg);
+      box-shadow: inset 0 0 22px rgba(72, 46, 20, 0.22), 0 8px 20px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .hero-card-inside h1 {
+      font-family: var(--font-hand);
+      font-size: clamp(1.75rem, 4.8vw, 2.3rem);
+      font-weight: 400;
+      line-height: 1.18;
+    }
+
+    .hero-card-inside small {
+      font-size: 1.25rem;
+      color: var(--red);
+      margin-top: 6px;
+    }
+
+    .desk-camera {
+      position: absolute;
+      left: max(2%, calc(50% - 290px));
+      bottom: 30px;
+      width: 146px;
+      transform: rotate(-6deg);
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.78));
+      z-index: 4;
+    }
+
+    .desk-bouquet {
+      position: absolute;
+      right: max(1%, calc(50% - 295px));
+      bottom: 10px;
+      width: 175px;
+      transform: rotate(12deg);
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.8));
+      z-index: 4;
+    }
+
+    .scroll-cue {
+      text-align: center;
+      font-size: 1.32rem;
+      color: rgba(239, 229, 211, 0.5);
+      margin-bottom: 58px;
+    }
+
+    /* -------------------------------------------------------
+       2. BLENDED VINTAGE LINED PAPER + CUTOUT STICKERS + PHOTOS
+    ------------------------------------------------------- */
+    .message-cluster {
+      position: relative;
+      display: grid;
+      grid-template-columns: 182px 1fr 182px;
+      align-items: stretch;
+      gap: 28px;
+      margin-bottom: 94px;
+    }
+
+    .message-cluster::before {
+      content: "";
+      position: absolute;
+      inset: -40px 10%;
+      background: radial-gradient(ellipse at center, rgba(168, 118, 72, 0.14) 0%, rgba(120, 24, 38, 0.08) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .side-photos {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 32px;
+      align-items: center;
+      padding: 24px 0;
+    }
+
+    .mini-polaroid {
+      position: relative;
+      background: var(--paper-light);
+      padding: 8px 8px 20px;
+      border-radius: 2px;
+      width: 174px;
+      box-shadow:
+        inset 0 0 22px rgba(68, 42, 18, 0.25),
+        0 18px 40px rgba(0, 0, 0, 0.78);
+      transition: transform 0.35s ease;
+      cursor: zoom-in;
+    }
+
+    .mini-polaroid::before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 48px;
+      height: 15px;
+      background: rgba(205, 186, 152, 0.48);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .mini-polaroid:hover {
+      transform: rotate(0deg) scale(1.06) !important;
+      z-index: 12;
+    }
+
+    .img-holder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: linear-gradient(135deg, #321218, #19080b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d9b8be;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .img-holder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(0.97) sepia(0.08);
+    }
+
+    .mini-polaroid p {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 1.12rem;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .rot-1 { transform: rotate(-6deg); }
+    .rot-2 { transform: rotate(4.5deg); }
+    .rot-3 { transform: rotate(-4deg); }
+    .rot-4 { transform: rotate(5.8deg); }
+    .rot-5 { transform: rotate(-5deg); }
+    .rot-6 { transform: rotate(4.5deg); }
+
+    .vintage-letter {
+      position: relative;
+      color: var(--ink);
+      padding: 62px 38px 66px 66px;
+      border-radius: 3px 5px 4px 5px;
+      transform: rotate(-1.5deg);
+      text-align: left;
+      background-color: var(--paper-antique);
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.13'/%3E%3C/svg%3E"),
+        linear-gradient(126deg, transparent 34%, rgba(58, 35, 14, 0.1) 35.2%, rgba(255, 248, 232, 0.24) 36.4%, transparent 38%),
+        linear-gradient(54deg, transparent 61%, rgba(58, 35, 14, 0.09) 62.2%, rgba(255, 248, 232, 0.2) 63.4%, transparent 65%),
+        linear-gradient(179deg, transparent 32%, rgba(56, 34, 14, 0.12) 32.5%, rgba(255, 248, 234, 0.22) 33.2%, transparent 34.2%),
+        linear-gradient(181deg, transparent 66%, rgba(56, 34, 14, 0.11) 66.5%, rgba(255, 248, 234, 0.22) 67.2%, transparent 68.4%),
+        linear-gradient(91deg, transparent 50%, rgba(56, 34, 14, 0.065) 51%, rgba(255, 248, 234, 0.16) 51.8%, transparent 53%),
+        radial-gradient(circle at 10% 12%, rgba(92, 58, 24, 0.26) 0%, transparent 26%),
+        radial-gradient(circle at 90% 86%, rgba(86, 52, 20, 0.28) 0%, transparent 30%),
+        radial-gradient(circle at 86% 16%, rgba(108, 70, 30, 0.18) 0%, transparent 20%),
+        radial-gradient(circle at 16% 76%, rgba(88, 55, 22, 0.2) 0%, transparent 24%),
+        radial-gradient(circle at 55% 48%, rgba(112, 76, 36, 0.12) 0%, transparent 28%),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(78, 56, 38, 0.28) 31px,
+          rgba(78, 56, 38, 0.28) 32px
+        );
+      box-shadow:
+        inset 0 0 68px rgba(52, 30, 12, 0.46),
+        inset 0 0 16px rgba(36, 18, 6, 0.34),
+        0 30px 70px rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(94, 65, 36, 0.42);
+    }
+
+    .vintage-letter::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 48px;
+      width: 1.5px;
+      background: rgba(158, 27, 46, 0.28);
+      pointer-events: none;
+    }
+
+    .tape-tl, .tape-tr {
+      position: absolute;
+      top: -11px;
+      width: 78px;
+      height: 22px;
+      background: rgba(206, 188, 152, 0.52);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+    }
+
+    .tape-tl { left: 16px; transform: rotate(-16deg); }
+    .tape-tr { right: 18px; transform: rotate(14deg); }
+
+    .paperclip-svg {
+      position: absolute;
+      top: -20px;
+      left: 112px;
+      width: 26px;
+      opacity: 0.78;
+      transform: rotate(8deg);
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));
+      pointer-events: none;
+    }
+
+    .sticker-top-ribbon {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 110px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .sticker-top-plush {
+      position: absolute;
+      top: -34px;
+      right: 48px;
+      width: 68px;
+      transform: rotate(10deg);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .sticker-corner-rose {
+      position: absolute;
+      bottom: -34px;
+      left: -30px;
+      width: 106px;
+      transform: rotate(-14deg);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .dirt-spot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(68, 40, 16, 0.28);
+      pointer-events: none;
+    }
+
+    .spot-1 { width: 8px; height: 6px; top: 92px; right: 32px; filter: blur(1.2px); }
+    .spot-2 { width: 15px; height: 12px; bottom: 148px; left: 18px; opacity: 0.45; filter: blur(2.5px); }
+    .spot-3 { width: 4px; height: 4px; top: 44%; left: 22px; opacity: 0.65; }
+    .spot-4 { width: 22px; height: 18px; top: 26px; left: 22px; opacity: 0.28; filter: blur(4px); }
+
+    .margin-svg {
+      position: absolute;
+      left: 13px;
+      width: 18px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .ms-1 { top: 76px; transform: rotate(-12deg); }
+    .ms-2 { top: 48%; transform: rotate(8deg); }
+    .ms-3 { bottom: 102px; transform: rotate(-6deg); }
+
+    .letter-date-stamp {
+      text-align: right;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.94rem;
+      letter-spacing: 1px;
+      color: rgba(78, 61, 50, 0.72);
+      margin-bottom: 12px;
+      line-height: 32px;
+    }
+
+    .letter-body {
+      font-family: var(--font-hand);
+      font-size: clamp(1.2rem, 2.4vw, 1.35rem);
+      line-height: 32px;
+      color: var(--ink);
+      letter-spacing: 0.25px;
+      word-spacing: 1.2px;
+      text-shadow: 0.25px 0.25px 0.35px rgba(39, 29, 23, 0.16);
+    }
+
+    .letter-body p {
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .letter-body p:first-child {
+      font-size: clamp(1.36rem, 2.8vw, 1.5rem);
+      font-weight: 700;
+      color: #361515;
+    }
+
+    .letter-body p:last-child { margin-bottom: 0; }
+
+    .letter-footer-row {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+
+    .letter-sign {
+      font-family: var(--font-hand);
+      font-size: 1.5rem;
+      color: var(--red);
+      transform: rotate(-1.5deg);
+    }
+
+    .wax-seal {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #c4283e, #851223 72%, #590a16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        inset 0 2px 5px rgba(255, 200, 200, 0.3),
+        inset 0 -3px 6px rgba(40, 4, 10, 0.55),
+        0 5px 12px rgba(0, 0, 0, 0.34);
+      border: 2px solid rgba(130, 18, 35, 0.8);
+      transform: rotate(8deg);
+      flex-shrink: 0;
+    }
+
+    /* -------------------------------------------------------
+       3. OPEN 20TH BIRTHDAY BOOKLET
+    ------------------------------------------------------- */
+    .booklet-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 96px;
+      position: relative;
+    }
+
+    .booklet {
+      background: #dfd2b8;
+      color: var(--ink);
+      max-width: 790px;
+      width: 100%;
+      border-radius: 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      box-shadow:
+        inset 0 0 46px rgba(68, 42, 16, 0.32),
+        0 28px 65px rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(110, 78, 42, 0.35);
+    }
+
+    .booklet::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 28px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(0,0,0,0.02), rgba(45,25,10,0.16), rgba(0,0,0,0.02));
+      pointer-events: none;
+    }
+
+    .ribbon-bookmark {
+      position: absolute;
+      bottom: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 30px;
+      background: var(--red);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .star-sticker {
+      position: absolute;
+      top: -16px;
+      left: 18px;
+      width: 44px;
+      transform: rotate(-14deg);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .book-page {
+      padding: 40px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .age-twenty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .digit-two {
+      font-family: var(--font-hand);
+      font-size: 5.2rem;
+      font-weight: 700;
+      color: var(--red);
+      line-height: 0.9;
+      transform: rotate(-4deg);
+    }
+
+    .zero-pic-wrap {
+      width: 104px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--red);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+      background: #2e1015;
+      cursor: zoom-in;
+    }
+
+    .zero-pic-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(0.97) sepia(0.08);
+    }
+
+    .cake-sticker {
+      width: 58px;
+      margin: 2px 0 12px;
+    }
+
+    .book-note {
+      font-size: 1.24rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      max-width: 280px;
+    }
+
+    .book-collage {
+      width: 232px;
+      background: #d3c2a3;
+      padding: 12px 12px 24px;
+      border-radius: 3px;
+      transform: rotate(2deg);
+      box-shadow: inset 0 0 18px rgba(68, 42, 16, 0.2), 0 12px 24px rgba(0, 0, 0, 0.2);
+      cursor: zoom-in;
+    }
+
+    .book-collage .img-holder { aspect-ratio: 4 / 5; }
+
+    .book-iloveyou {
+      margin-top: 12px;
+      font-family: 'Homemade Apple', cursive;
+      font-size: 1.15rem;
+      color: var(--red);
+    }
+
+    /* -------------------------------------------------------
+       4. HANDWRITTEN MEMORY WALL
+    ------------------------------------------------------- */
+    .wall-intro {
+      text-align: center;
+      font-size: 1.6rem;
+      color: rgba(239, 229, 211, 0.78);
+      margin-bottom: 34px;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 65px;
+    }
+
+    .mem-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-7 { grid-column: span 7; }
+
+    .mem-photo {
+      width: 100%;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #1f0d10;
+      border: 1px solid rgba(216, 199, 170, 0.16);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65);
+      cursor: zoom-in;
+    }
+
+    .mem-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(0.97) sepia(0.08);
+      transition: transform 0.45s ease, filter 0.45s ease;
+    }
+
+    .mem-photo:hover img {
+      transform: scale(1.04);
+      filter: contrast(1) sepia(0);
+    }
+
+    .film-wrap {
+      background: #1c1012;
+      padding: 12px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(216, 199, 170, 0.2);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.68);
+    }
+
+    .film-dots {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
+
+    .film-dots.bottom { margin-bottom: 0; margin-top: 8px; }
+
+    .film-dots span {
+      width: 14px;
+      height: 7px;
+      background: rgba(216, 199, 170, 0.35);
+      border-radius: 2px;
+    }
+
+    .ratio-wide { aspect-ratio: 16 / 10; }
+    .ratio-square { aspect-ratio: 1 / 1; }
+    .ratio-tall { aspect-ratio: 4 / 5; }
+
+    .stamp-frame {
+      padding: 10px;
+      background: var(--paper-light);
+      border-radius: 2px;
+      outline: 3px dotted #0f0a0b;
+      outline-offset: -3px;
+      transform: rotate(-2deg);
+      box-shadow: inset 0 0 18px rgba(68, 42, 16, 0.25), 0 16px 34px rgba(0, 0, 0, 0.72);
+      cursor: zoom-in;
+    }
+
+    .stamp-frame .img-holder { aspect-ratio: 4 / 3; }
+
+    .hand-caption {
+      font-size: 1.28rem;
+      line-height: 1.3;
+      color: rgba(239, 229, 211, 0.86);
+    }
+
+    .hand-caption.center { text-align: center; }
+
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(10, 6, 7, 0.92);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      cursor: zoom-out;
+    }
+
+    #lightbox.open { opacity: 1; visibility: visible; }
+
+    #lightbox img {
+      max-width: 90vw;
+      max-height: 78vh;
+      border: 8px solid var(--paper-light);
+      border-radius: 3px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    #lightbox p {
+      margin-top: 14px;
+      font-size: 1.4rem;
+      color: var(--cream-text);
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 10px;
+      font-size: 1.3rem;
+      color: rgba(239, 229, 211, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .message-cluster { grid-template-columns: 1fr; gap: 30px; }
+      .side-photos { flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 16px; padding: 0; }
+      .mini-polaroid { width: 144px; }
+      .vintage-letter { transform: rotate(-0.8deg); padding: 54px 22px 58px 44px; }
+      .vintage-letter::before { left: 32px; }
+      .margin-svg { left: 7px; width: 14px; }
+      .sticker-top-ribbon { width: 92px; top: -24px; }
+      .sticker-top-plush { width: 54px; right: 18px; top: -26px; }
+      .sticker-corner-rose { width: 82px; left: -16px; bottom: -24px; }
+      .booklet { grid-template-columns: 1fr; }
+      .booklet::after { display: none; }
+      .desk-camera { width: 102px; left: 3%; bottom: 18px; }
+      .desk-bouquet { width: 124px; right: 2%; bottom: 8px; }
+      .memory-grid { grid-template-columns: 1fr; gap: 30px; }
+      .span-4, .span-5, .span-7 { grid-column: span 1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- YOUR BACKGROUND SONG ("song.mp3" in the same folder) -->
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
+  <div class="dust-layer" id="dustLayer"></div>
+
+  <!-- Minimal Floating Music Control -->
+  <button class="music-pill" id="musicPill" onclick="toggleBgMusic()">
+    <div class="eq"><span></span><span></span><span></span></div>
+    <span id="musicLabel">our song</span>
+  </button>
+
+  <!-- Minimal Photo Zoom Lightbox -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Memory">
+    <p id="lightboxCap"></p>
+  </div>
+
+  <!-- =======================================================
+       INTRO SCREEN: "BEL, LOOK! GIFT OH" + PLUSHIE HOLDING GIFT
+  ======================================================= -->
+  <section id="intro-screen">
+    <div class="intro-title">Bel, look! Gift oh</div>
+
+    <div class="plushie-stage" id="plushieStage" onclick="openGift()">
+      <svg class="plushie-3d" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bluePlush" cx="38%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#587EB5"/>
+            <stop offset="58%" stop-color="#3E6196"/>
+            <stop offset="100%" stop-color="#28426B"/>
+          </radialGradient>
+          <radialGradient id="earInner" cx="45%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#FBC3D2"/>
+            <stop offset="100%" stop-color="#E598AF"/>
+          </radialGradient>
+          <radialGradient id="creamFace" cx="45%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#FFFDF9"/>
+            <stop offset="75%" stop-color="#FFF1E2"/>
+            <stop offset="100%" stop-color="#F2DFC9"/>
+          </radialGradient>
+          <linearGradient id="redGift" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C9243E"/>
+            <stop offset="55%" stop-color="#9E162B"/>
+            <stop offset="100%" stop-color="#6B0C1B"/>
+          </linearGradient>
+          <linearGradient id="goldRib" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F5DBA0"/>
+            <stop offset="100%" stop-color="#C4903E"/>
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="140" cy="260" rx="82" ry="12" fill="rgba(0,0,0,0.48)"/>
+
+        <g class="happy-hearts">
+          <path d="M214 36C214 31 221 29 224 34C227 29 234 31 234 36C234 43 224 49 224 49C224 49 214 43 214 36Z" fill="#E6637B"/>
+          <path d="M52 46C52 42 57 40 60 44C63 40 68 42 68 46C68 51 60 56 60 56C60 56 52 51 52 46Z" fill="#F294A7"/>
+        </g>
+
+        <ellipse cx="129" cy="36" rx="7" ry="12" transform="rotate(-16 129 36)" fill="#24385A"/>
+        <ellipse cx="140" cy="30" rx="8" ry="14" fill="#24385A"/>
+        <ellipse cx="151" cy="36" rx="7" ry="12" transform="rotate(16 151 36)" fill="#24385A"/>
+
+        <path d="M78 72C40 84 18 134 26 168C32 184 52 178 68 152C76 138 82 110 86 92Z" fill="url(#bluePlush)" stroke="#243554" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M68 90C44 104 32 138 36 160C40 168 52 162 62 142C68 130 72 110 74 96Z" fill="url(#earInner)"/>
+
+        <path d="M202 72C240 84 262 134 254 168C248 184 228 178 212 152C204 138 198 110 194 92Z" fill="url(#bluePlush)" stroke="#243554" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M212 90C236 104 248 138 244 160C240 168 228 162 218 142C212 130 208 110 206 96Z" fill="url(#earInner)"/>
+
+        <ellipse cx="140" cy="202" rx="58" ry="50" fill="url(#bluePlush)" stroke="#243554" stroke-width="4"/>
+
+        <g>
+          <ellipse cx="92" cy="242" rx="24" ry="20" transform="rotate(-14 92 242)" fill="url(#bluePlush)" stroke="#243554" stroke-width="4"/>
+          <circle cx="92" cy="245" r="9" fill="#24385A"/>
+          <circle cx="82" cy="234" r="3.5" fill="#24385A"/>
+          <circle cx="91" cy="231" r="3.5" fill="#24385A"/>
+          <circle cx="101" cy="234" r="3.5" fill="#24385A"/>
+
+          <ellipse cx="188" cy="242" rx="24" ry="20" transform="rotate(14 188 242)" fill="url(#bluePlush)" stroke="#243554" stroke-width="4"/>
+          <circle cx="188" cy="245" r="9" fill="#24385A"/>
+          <circle cx="179" cy="234" r="3.5" fill="#24385A"/>
+          <circle cx="189" cy="231" r="3.5" fill="#24385A"/>
+          <circle cx="198" cy="234" r="3.5" fill="#24385A"/>
+        </g>
+
+        <ellipse cx="140" cy="108" rx="68" ry="62" fill="url(#bluePlush)" stroke="#243554" stroke-width="4"/>
+
+        <ellipse cx="110" cy="68" rx="16" ry="11" transform="rotate(-24 110 68)" fill="#A9D4F5"/>
+        <circle cx="114" cy="68" r="5.5" fill="#1F2E4A"/>
+        <circle cx="116" cy="66" r="1.8" fill="#fff"/>
+
+        <ellipse cx="170" cy="68" rx="16" ry="11" transform="rotate(24 170 68)" fill="#A9D4F5"/>
+        <circle cx="166" cy="68" r="5.5" fill="#1F2E4A"/>
+        <circle cx="168" cy="66" r="1.8" fill="#fff"/>
+
+        <ellipse cx="140" cy="64" rx="9" ry="5" fill="#233759"/>
+        <ellipse cx="140" cy="122" rx="46" ry="37" fill="url(#creamFace)" stroke="#243554" stroke-width="3.5"/>
+
+        <g class="normal-eyes">
+          <circle cx="118" cy="118" r="5.5" fill="#2A1F1D"/>
+          <circle cx="120" cy="116" r="1.7" fill="#fff"/>
+          <circle cx="162" cy="118" r="5.5" fill="#2A1F1D"/>
+          <circle cx="164" cy="116" r="1.7" fill="#fff"/>
+        </g>
+
+        <g class="happy-eyes">
+          <path d="M111 120Q118 111 125 120" stroke="#2A1F1D" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <path d="M155 120Q162 111 169 120" stroke="#2A1F1D" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <ellipse cx="105" cy="129" rx="7" ry="4" fill="#F7A7B8" opacity="0.72"/>
+        <ellipse cx="175" cy="129" rx="7" ry="4" fill="#F7A7B8" opacity="0.72"/>
+        <ellipse cx="140" cy="125" rx="6" ry="4" fill="#4A2E26"/>
+        <path d="M140 129V134M140 134L135 138M140 134L145 138" stroke="#4A2E26" stroke-width="2.6" stroke-linecap="round"/>
+
+        <g>
+          <rect x="96" y="182" width="88" height="62" rx="8" fill="url(#redGift)" stroke="#520916" stroke-width="3"/>
+          <rect x="132" y="182" width="16" height="62" fill="url(#goldRib)"/>
+          <g class="svg-lid">
+            <rect x="90" y="166" width="100" height="20" rx="6" fill="url(#redGift)" stroke="#520916" stroke-width="3"/>
+            <rect x="132" y="166" width="16" height="20" fill="url(#goldRib)"/>
+            <path d="M138 166C124 150 108 152 112 162C115 168 128 167 138 166Z" fill="#F5DBA0" stroke="#A67628" stroke-width="2.2"/>
+            <path d="M142 166C156 150 172 152 168 162C165 168 152 167 142 166Z" fill="#F5DBA0" stroke="#A67628" stroke-width="2.2"/>
+            <circle cx="140" cy="165" r="5" fill="#DFB25C" stroke="#A67628" stroke-width="2"/>
+          </g>
+        </g>
+
+        <ellipse cx="94" cy="204" rx="16" ry="13" transform="rotate(-18 94 204)" fill="url(#bluePlush)" stroke="#243554" stroke-width="3.5"/>
+        <ellipse cx="186" cy="204" rx="16" ry="13" transform="rotate(18 186 204)" fill="url(#bluePlush)" stroke="#243554" stroke-width="3.5"/>
+      </svg>
+    </div>
+
+    <p class="tap-hint" id="tapHint">tap the gift to open</p>
+  </section>
+
+  <!-- =======================================================
+       MAIN SCRAPBOOK PAGE
+  ======================================================= -->
+  <main id="mainPage">
+
+    <!-- 1. HERO DESK -->
+    <section class="hero-desk">
+      <svg class="desk-camera" viewBox="0 0 180 120" fill="none">
+        <rect x="26" y="14" width="32" height="14" rx="4" fill="#BFB7A9"/>
+        <rect x="112" y="18" width="24" height="10" rx="3" fill="#A69E90"/>
+        <rect x="12" y="26" width="156" height="82" rx="12" fill="#1F1C1C" stroke="#CFC6B7" stroke-width="3"/>
+        <rect x="12" y="26" width="156" height="24" rx="8" fill="#CBC2B3"/>
+        <circle cx="96" cy="70" r="29" fill="#141212" stroke="#CFC6B7" stroke-width="4"/>
+        <circle cx="96" cy="70" r="19" fill="#252021" stroke="#665C5D" stroke-width="2"/>
+        <circle cx="90" cy="64" r="5" fill="rgba(255,255,255,0.24)"/>
+        <rect x="28" y="34" width="18" height="10" rx="2" fill="#1F1C1C"/>
+        <circle cx="148" cy="38" r="5" fill="#9E1B2E"/>
+      </svg>
+
+      <div class="hero-envelope">
+        <div class="hero-card-inside">
+          <h1>To my dearest<br>Bel</h1>
+          <small>happy 20th birthday</small>
+        </div>
+      </div>
+
+      <svg class="desk-bouquet" viewBox="0 0 200 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="roseGrad1" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#E63956"/>
+            <stop offset="55%" stop-color="#A8142C"/>
+            <stop offset="100%" stop-color="#5E0817"/>
+          </radialGradient>
+          <radialGradient id="roseGrad2" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#D42845"/>
+            <stop offset="60%" stop-color="#8F1025"/>
+            <stop offset="100%" stop-color="#4A0612"/>
+          </radialGradient>
+          <linearGradient id="wrapDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2D2023"/>
+            <stop offset="100%" stop-color="#140D0F"/>
+          </linearGradient>
+        </defs>
+
+        <polygon points="36,54 100,26 112,135 52,132" fill="url(#wrapDark)" stroke="#D9B166" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="164,54 100,26 88,135 148,132" fill="url(#wrapDark)" stroke="#D9B166" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="18,92 64,46 100,152 44,158" fill="#1F1518" stroke="#D9B166" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="182,92 136,46 100,152 156,158" fill="#1F1518" stroke="#D9B166" stroke-width="2.4" stroke-linejoin="round"/>
+
+        <ellipse cx="44" cy="84" rx="18" ry="8" transform="rotate(-38 44 84)" fill="#2F4E39" stroke="#1A2E21" stroke-width="1.5"/>
+        <ellipse cx="156" cy="84" rx="18" ry="8" transform="rotate(38 156 84)" fill="#2F4E39" stroke="#1A2E21" stroke-width="1.5"/>
+        <ellipse cx="100" cy="46" rx="14" ry="8" fill="#375C42"/>
+
+        <g transform="translate(64, 76)">
+          <circle r="19" fill="url(#roseGrad2)"/>
+          <path d="M-8 -4C-5 -11 7 -11 10 -3C12 4 5 11 -3 9C-10 7 -11 -2 -4 -6C1 -9 6 -4 4 2C2 6 -4 5 -3 0" stroke="#F47A8F" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+        </g>
+        <g transform="translate(136, 76)">
+          <circle r="19" fill="url(#roseGrad2)"/>
+          <path d="M-8 -4C-5 -11 7 -11 10 -3C12 4 5 11 -3 9C-10 7 -11 -2 -4 -6C1 -9 6 -4 4 2C2 6 -4 5 -3 0" stroke="#F47A8F" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+        </g>
+        <g transform="translate(100, 62)">
+          <circle r="20" fill="url(#roseGrad1)"/>
+          <path d="M-9 -4C-6 -12 8 -12 11 -3C13 5 6 12 -4 10C-11 8 -12 -2 -4 -7C2 -10 7 -4 4 2C2 7 -4 5 -3 0" stroke="#F78EA0" stroke-width="1.8" stroke-linecap="round" opacity="0.78"/>
+        </g>
+        <g transform="translate(56, 108)">
+          <circle r="19" fill="url(#roseGrad1)"/>
+          <path d="M-8 -4C-5 -11 7 -11 10 -3C12 4 5 11 -3 9C-10 7 -11 -2 -4 -6C1 -9 6 -4 4 2" stroke="#F47A8F" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+        </g>
+        <g transform="translate(144, 108)">
+          <circle r="19" fill="url(#roseGrad1)"/>
+          <path d="M-8 -4C-5 -11 7 -11 10 -3C12 4 5 11 -3 9C-10 7 -11 -2 -4 -6C1 -9 6 -4 4 2" stroke="#F47A8F" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+        </g>
+        <g transform="translate(82, 94)">
+          <circle r="20" fill="url(#roseGrad1)"/>
+          <path d="M-9 -4C-6 -12 8 -12 11 -3C13 5 6 12 -4 10C-11 8 -12 -2 -4 -7C2 -10 7 -4 4 2" stroke="#F999AA" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+        </g>
+        <g transform="translate(118, 94)">
+          <circle r="20" fill="url(#roseGrad1)"/>
+          <path d="M-9 -4C-6 -12 8 -12 11 -3C13 5 6 12 -4 10C-11 8 -12 -2 -4 -7C2 -10 7 -4 4 2" stroke="#F999AA" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+        </g>
+        <g transform="translate(100, 118)">
+          <circle r="21" fill="url(#roseGrad1)"/>
+          <path d="M-9 -4C-6 -12 8 -12 11 -3C13 5 6 12 -4 10C-11 8 -12 -2 -4 -7C2 -10 7 -4 4 2C2 7 -4 5 -3 0" stroke="#FAA5B4" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+        </g>
+
+        <path d="M36 122L100 232L164 122L100 144Z" fill="url(#wrapDark)" stroke="#D9B166" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M52 132L100 226L148 132L100 152Z" fill="#23171A" stroke="#D9B166" stroke-width="1.8" stroke-linejoin="round"/>
+
+        <path d="M74 176Q100 186 126 176" stroke="#B51F35" stroke-width="7" stroke-linecap="round"/>
+        <path d="M98 180C82 168 68 176 74 186C79 193 92 186 98 182Z" fill="#B51F35" stroke="#D9B166" stroke-width="1.5"/>
+        <path d="M102 180C118 168 132 176 126 186C121 193 108 186 102 182Z" fill="#B51F35" stroke="#D9B166" stroke-width="1.5"/>
+        <path d="M96 184L82 216" stroke="#B51F35" stroke-width="5" stroke-linecap="round"/>
+        <path d="M104 184L118 216" stroke="#B51F35" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="100" cy="181" r="5" fill="#D9B166"/>
+      </svg>
+    </section>
+
+    <p class="scroll-cue">read slowly while our song plays</p>
+
+    <!-- 2. BLENDED VINTAGE LINED PAPER + CUTOUT STICKERS + PHOTOS -->
+    <section class="message-cluster reveal">
+      <div class="side-photos">
+        <div class="mini-polaroid rot-1" onclick="openLightbox('photo1.jpg', 'the prettiest smile')">
+          <div class="img-holder">
+            <img src="photo1.jpg" alt="Bel at cafe" onerror="this.style.display='none'; this.parentElement.innerHTML='photo1.jpg'">
+          </div>
+          <p>the prettiest smile</p>
+        </div>
+
+        <div class="mini-polaroid rot-2" onclick="openLightbox('photo3.jpg', 'roses for my Bel')">
+          <div class="img-holder">
+            <img src="photo3.jpg" alt="Bel with red roses" onerror="this.style.display='none'; this.parentElement.innerHTML='photo3.jpg'">
+          </div>
+          <p>roses for my Bel</p>
+        </div>
+
+        <div class="mini-polaroid rot-3" onclick="openLightbox('photo9.jpg', 'sweetest ice cream dates')">
+          <div class="img-holder">
+            <img src="photo9.jpg" alt="Ice cream date" onerror="this.style.display='none'; this.parentElement.innerHTML='photo9.jpg'">
+          </div>
+          <p>sweetest ice cream dates</p>
+        </div>
+      </div>
+
+      <article class="vintage-letter">
+        <div class="tape-tl"></div>
+        <div class="tape-tr"></div>
+
+        <svg class="paperclip-svg" viewBox="0 0 36 72" fill="none">
+          <path d="M12 18V54C12 61 24 61 24 54V14C24 5 8 5 8 14V48C8 53 16 53 16 48V20" stroke="#9B8D7B" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+
+        <svg class="sticker-top-ribbon cutout-sticker" viewBox="0 0 140 76" fill="none">
+          <path d="M68 34C48 10 14 8 10 26C6 42 32 48 66 38" fill="#B51F35" stroke="#5A0B18" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M72 34C92 10 126 8 130 26C134 42 108 48 74 38" fill="#B51F35" stroke="#5A0B18" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M64 38C52 52 40 62 28 68L42 66C52 58 60 48 68 40Z" fill="#96162A" stroke="#5A0B18" stroke-width="2"/>
+          <path d="M76 38C88 52 100 62 112 68L98 66C88 58 80 48 72 40Z" fill="#96162A" stroke="#5A0B18" stroke-width="2"/>
+          <circle cx="70" cy="34" r="11" fill="#D9324D" stroke="#5A0B18" stroke-width="2"/>
+          <path d="M66 33C67 29 73 29 74 33C75 36 71 39 68 37C65 35 67 31 70 32" stroke="#F8AAB8" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+
+        <svg class="sticker-top-plush cutout-sticker" viewBox="0 0 100 92" fill="none">
+          <path d="M26 30C12 36 6 56 12 68C16 74 24 70 28 58Z" fill="#3E6196" stroke="#243554" stroke-width="3"/>
+          <path d="M74 30C88 36 94 56 88 68C84 74 76 70 72 58Z" fill="#3E6196" stroke="#243554" stroke-width="3"/>
+          <ellipse cx="50" cy="14" rx="5" ry="8" fill="#24385A"/>
+          <ellipse cx="50" cy="48" rx="30" ry="27" fill="#3E6196" stroke="#243554" stroke-width="3"/>
+          <ellipse cx="37" cy="30" rx="7" ry="4.5" transform="rotate(-20 37 30)" fill="#A9D4F5"/>
+          <circle cx="39" cy="30" r="2.2" fill="#1F2E4A"/>
+          <ellipse cx="63" cy="30" rx="7" ry="4.5" transform="rotate(20 63 30)" fill="#A9D4F5"/>
+          <circle cx="61" cy="30" r="2.2" fill="#1F2E4A"/>
+          <ellipse cx="50" cy="54" rx="20" ry="16" fill="#FFF3E5" stroke="#243554" stroke-width="2.5"/>
+          <path d="M39 53Q42 49 45 53" stroke="#2A1F1D" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M55 53Q58 49 61 53" stroke="#2A1F1D" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="35" cy="57" rx="3" ry="1.8" fill="#F298AC"/>
+          <ellipse cx="65" cy="57" rx="3" ry="1.8" fill="#F298AC"/>
+          <ellipse cx="50" cy="56" rx="2.6" ry="1.8" fill="#4A2E26"/>
+        </svg>
+
+        <svg class="sticker-corner-rose cutout-sticker" viewBox="0 0 130 130" fill="none">
+          <path d="M62 72C54 90 42 106 30 116" stroke="#2E4D37" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M52 86C34 78 20 84 18 96C30 100 44 96 52 86Z" fill="#3B6347" stroke="#203827" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M62 84C82 78 96 86 98 98C84 102 70 96 62 84Z" fill="#32573D" stroke="#203827" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M78 44C96 32 110 38 112 50C98 56 86 52 78 44Z" fill="#3B6347" stroke="#203827" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="64" cy="50" r="30" fill="#8C1226" stroke="#4D0814" stroke-width="2.5"/>
+          <circle cx="56" cy="46" r="22" fill="#B51F35"/>
+          <circle cx="72" cy="52" r="20" fill="#A3192F"/>
+          <circle cx="64" cy="46" r="18" fill="#CF2B45"/>
+          <path d="M52 44C54 32 72 30 76 42C80 54 66 64 54 58C44 52 46 38 58 34C68 31 74 42 68 50C64 55 56 52 57 45C58 41 64 41 64 46" stroke="#F794A5" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+
+        <div class="dirt-spot spot-1"></div>
+        <div class="dirt-spot spot-2"></div>
+        <div class="dirt-spot spot-3"></div>
+        <div class="dirt-spot spot-4"></div>
+
+        <svg class="margin-svg ms-1" viewBox="0 0 24 24" fill="none">
+          <path d="M12 20C12 20 4 14.5 4 9C4 6.5 6 4.8 8.3 4.8C9.9 4.8 11.2 5.7 12 7C12.8 5.7 14.1 4.8 15.7 4.8C18 4.8 20 6.5 20 9C20 14.5 12 20 12 20Z" stroke="#9E1B2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="margin-svg ms-2" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3L14 10L21 12L14 14L12 21L10 14L3 12L10 10L12 3Z" stroke="#9E1B2E" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <svg class="margin-svg ms-3" viewBox="0 0 24 24" fill="none">
+          <path d="M12 20C12 20 4 14.5 4 9C4 6.5 6 4.8 8.3 4.8C9.9 4.8 11.2 5.7 12 7C12.8 5.7 14.1 4.8 15.7 4.8C18 4.8 20 6.5 20 9C20 14.5 12 20 12 20Z" stroke="#9E1B2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="letter-date-stamp">for Bel’s 20th birthday</div>
+
+        <div class="letter-body" id="letterBody">
+          <p>Hi, Bel! I just want to greet you a very, very happy birthday, my love!</p>
+
+          <p>Bilis ng panahon, no? You’re 20 na, and soon ako rin. Parang kailan lang, we were younger, figuring things out as we went, and now we’re slowly entering a new chapter of our lives.</p>
+
+          <p>I know life will get harder from this point on. We’ll have to give up some things, make difficult choices even when we don’t want to, and face responsibilities that we might not be ready for yet. There will be days when things won’t go as planned, days when we’ll feel lost, and moments when everything just feels too overwhelming. But through all of that, I want you to know that I’m here. I’m always here, Bel.</p>
+
+          <p>Maybe things between us have been a little unclear lately. Maybe we’ve had moments when we couldn’t understand each other as easily as we used to, and sometimes it feels like we’re slowly losing our way again. But I know that we’re both trying. We’re both thinking, learning, and figuring things out in our own ways.</p>
+
+          <p>And if you think about where we started and where we are now, ang layo na natin, no? Sobrang laki na ng inimprove natin, not just as individuals but also in the way we love, understand, and treat each other. We’re not perfect, and we still have a lot to learn, but I hope you never forget how far we’ve come.</p>
+
+          <p>I don’t expect us to have everything figured out. I don’t expect every day to be easy or for us to always understand each other. What matters to me is that even when things get difficult, we don’t forget why we started and why we’re still choosing each other. I hope we continue to grow, not just for ourselves but also for the future we’re slowly building.</p>
+
+          <p>As you enter this new chapter of your life, I hope you never lose the person you are. I hope you get to experience the things you’ve always wanted, achieve the dreams you’ve been working for, and find happiness even in the smallest things. I hope life becomes kinder to you, and whenever it doesn’t, I hope you find the strength to keep going.</p>
+
+          <p>I’m proud of you, Bel. More than you probably realize. And I hope that even on days when you doubt yourself, you remember that someone believes in you so much.</p>
+
+          <p>I may not always have the right words, and I know I won’t always get things right, but one thing I want you to be certain of is that I genuinely want to see you grow, succeed, and become the person you’ve always wanted to be. I want to be there not just for the happy moments but also for the difficult ones.</p>
+
+          <p>Happy 20th birthday again, my love. We still have so much ahead of us, so many things to experience, lessons to learn, and memories to make. I hope we get to witness each other’s growth and celebrate even the smallest victories together.</p>
+
+          <p>I love you, Bel. Always remember that you’re not alone in figuring life out. We’ll take things one step at a time.</p>
+        </div>
+
+        <div class="letter-footer-row">
+          <div class="letter-sign">always here for you</div>
+          <div class="wax-seal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F2DEC2">
+              <path d="M12 20.5C12 20.5 3.5 14.8 3.5 8.8C3.5 6 5.7 4 8.2 4C9.9 4 11.3 5 12 6.4C12.7 5 14.1 4 15.8 4C18.3 4 20.5 6 20.5 8.8C20.5 14.8 12 20.5 12 20.5Z"/>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <div class="side-photos">
+        <div class="mini-polaroid rot-4" onclick="openLightbox('photo7.jpg', 'my favorite us')">
+          <div class="img-holder">
+            <img src="photo7.jpg" alt="Cheek to cheek" onerror="this.style.display='none'; this.parentElement.innerHTML='photo7.jpg'">
+          </div>
+          <p>my favorite us</p>
+        </div>
+
+        <div class="mini-polaroid rot-5" onclick="openLightbox('photo8.jpg', 'so proud of us')">
+          <div class="img-holder">
+            <img src="photo8.jpg" alt="Graduation together" onerror="this.style.display='none'; this.parentElement.innerHTML='photo8.jpg'">
+          </div>
+          <p>so proud of us</p>
+        </div>
+
+        <div class="mini-polaroid rot-6" onclick="openLightbox('photo12.jpg', 'cutest nose scrunch')">
+          <div class="img-holder">
+            <img src="photo12.jpg" alt="Cute nose scrunch" onerror="this.style.display='none'; this.parentElement.innerHTML='photo12.jpg'">
+          </div>
+          <p>cutest nose scrunch</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="minimal-divider reveal">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke="#CFA968" stroke-width="1.6"/>
+      </svg>
+    </div>
+
+    <!-- 3. OPEN 20TH BIRTHDAY BOOKLET -->
+    <section class="booklet-wrap reveal">
+      <div class="booklet">
+        <svg class="star-sticker cutout-sticker" viewBox="0 0 60 60" fill="none">
+          <path d="M30 6L36.5 21.5L53 23L40.5 34L44 50.5L30 42L16 50.5L19.5 34L7 23L23.5 21.5L30 6Z" fill="#DFB86B" stroke="#7A5A22" stroke-width="2.4" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="ribbon-bookmark"></div>
+
+        <div class="book-page">
+          <div class="age-twenty">
+            <span class="digit-two">2</span>
+            <div class="zero-pic-wrap" onclick="openLightbox('photo1.jpg', 'Happy 20th Birthday, Bel')">
+              <img src="photo1.jpg" alt="Bel 20th" onerror="this.style.display='none'">
+            </div>
+          </div>
+
+          <svg class="cake-sticker cutout-sticker" viewBox="0 0 90 86" fill="none">
+            <rect x="42" y="18" width="6" height="18" rx="2" fill="#FFFDF9" stroke="#5A0B18" stroke-width="2"/>
+            <path d="M45 6C49 11 49 15 45 17C41 15 41 11 45 6Z" fill="#F4B24B"/>
+            <rect x="18" y="36" width="54" height="34" rx="7" fill="#9E1B2E" stroke="#5A0B18" stroke-width="2.4"/>
+            <path d="M18 42C18 38 22 36 26 36H64C68 36 72 38 72 42V47C66 52 60 45 54 49C48 53 42 45 36 49C30 53 24 45 18 47V42Z" fill="#F8EFE0" stroke="#5A0B18" stroke-width="2"/>
+            <rect x="12" y="70" width="66" height="7" rx="3.5" fill="#DFB86B" stroke="#5A0B18" stroke-width="2"/>
+          </svg>
+
+          <p class="book-note">
+            Happy 20th Birthday, Bel! Life is so much better with you in it. 
+            We’ll take this new chapter one step at a time, together. I love you!
+          </p>
+        </div>
+
+        <div class="book-page">
+          <div class="book-collage" onclick="openLightbox('photo5.jpg', 'I love you, Bel')">
+            <div class="img-holder">
+              <img src="photo5.jpg" alt="Us with roses" onerror="this.style.display='none'; this.parentElement.innerHTML='photo5.jpg'">
+            </div>
+            <div class="book-iloveyou">I love you, Bel</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="minimal-divider reveal">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+        <path d="M12 20C12 20 4 14.5 4 9C4 6.5 6 4.8 8.3 4.8C9.9 4.8 11.2 5.7 12 7C12.8 5.7 14.1 4.8 15.7 4.8C18 4.8 20 6.5 20 9C20 14.5 12 20 12 20Z" stroke="#CFA968" stroke-width="1.6"/>
+      </svg>
+    </div>
+
+    <!-- 4. HANDWRITTEN MEMORY WALL -->
+    <p class="wall-intro reveal">ang layo na natin, no? more memories and lifetimes with you</p>
+
+    <section class="memory-grid reveal">
+      <div class="mem-item span-5">
+        <div class="stamp-frame" onclick="openLightbox('photo8.jpg', 'celebrating our milestones together')">
+          <div class="img-holder">
+            <img src="photo8.jpg" alt="Graduation" onerror="this.style.display='none'; this.parentElement.innerHTML='photo8.jpg'">
+          </div>
+        </div>
+        <p class="hand-caption center">
+          from students figuring things out to celebrating our milestones together
+        </p>
+      </div>
+
+      <div class="mem-item span-7">
+        <p class="hand-caption center">my favorite coffee date partner, always</p>
+        <div class="film-wrap">
+          <div class="film-dots">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="mem-photo ratio-wide" onclick="openLightbox('photo2.jpg', 'my favorite coffee date partner')">
+            <img src="photo2.jpg" alt="Cafe date" onerror="this.style.display='none'">
+          </div>
+          <div class="film-dots bottom">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mem-item span-4">
+        <div class="mem-photo ratio-square" onclick="openLightbox('photo4.jpg', 'red roses for the girl who has my whole heart')">
+          <img src="photo4.jpg" alt="Red rose bouquet" onerror="this.style.display='none'">
+        </div>
+        <p class="hand-caption">red roses for the girl who has my whole heart</p>
+      </div>
+
+      <div class="mem-item span-4">
+        <p class="hand-caption center">late night rides and endless smiles with you</p>
+        <div class="mem-photo ratio-square" onclick="openLightbox('photo6.jpg', 'late night rides and endless smiles')">
+          <img src="photo6.jpg" alt="Night ride" onerror="this.style.display='none'">
+        </div>
+      </div>
+
+      <div class="mem-item span-4">
+        <div class="mem-photo ratio-tall" onclick="openLightbox('photo10.jpg', 'silly classroom days i will never forget')">
+          <img src="photo10.jpg" alt="Classroom selfie" onerror="this.style.display='none'">
+        </div>
+        <p class="hand-caption">silly classroom days i'll never forget</p>
+      </div>
+
+      <div class="mem-item span-4">
+        <div class="mem-photo ratio-tall" onclick="openLightbox('photo11.jpg', 'always cheering for you since day one')">
+          <img src="photo11.jpg" alt="Throwback white mask" onerror="this.style.display='none'">
+        </div>
+        <p class="hand-caption">always cheering for you since day one</p>
+      </div>
+
+      <div class="mem-item span-4">
+        <p class="hand-caption center">look how far we've come, Bel</p>
+        <div class="mem-photo ratio-tall" onclick="openLightbox('photo13.jpg', 'look how far we have come, Bel')">
+          <img src="photo13.jpg" alt="Throwback black masks" onerror="this.style.display='none'">
+        </div>
+      </div>
+
+      <div class="mem-item span-4">
+        <div class="mem-photo ratio-tall" onclick="openLightbox('photo14.jpg', 'sa ngayon, bukas, at habang buhay, ikaw ang tahanan ko')">
+          <img src="photo14.jpg" alt="Golden cheek to cheek" onerror="this.style.display='none'">
+        </div>
+        <p class="hand-caption">sa ngayon, bukas, at habang buhay, ikaw ang tahanan ko</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>happy 20th birthday, Bel, always here for you</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="#D44D60">
+        <path d="M12 20.5C12 20.5 3.5 14.8 3.5 8.8C3.5 6 5.7 4 8.2 4C9.9 4 11.3 5 12 6.4C12.7 5 14.1 4 15.8 4C18.3 4 20.5 6 20.5 8.8C20.5 14.8 12 20.5 12 20.5Z"/>
+      </svg>
+    </footer>
+  </main>
+
+  <script>
+    /* Subtle imperfect handwriting feel */
+    document.querySelectorAll('#letterBody p').forEach((p, idx) => {
+      const tilt = ((idx % 2 === 0 ? -1 : 1) * (0.12 + Math.random() * 0.22)).toFixed(2);
+      const shiftX = (Math.random() * 4 - 2).toFixed(1);
+      const inkOpacity = (0.84 + Math.random() * 0.14).toFixed(2);
+      p.style.transform = `rotate(${tilt}deg) translateX(${shiftX}px)`;
+      p.style.opacity = inkOpacity;
+    });
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCap').textContent = caption;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    const dustLayer = document.getElementById('dustLayer');
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('div');
+      s.className = 'spark';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDuration = (10 + Math.random() * 14) + 's';
+      s.style.animationDelay = (Math.random() * 12) + 's';
+      dustLayer.appendChild(s);
+    }
+
+    const bgMusic = document.getElementById('bgMusic');
+    const musicPill = document.getElementById('musicPill');
+    const musicLabel = document.getElementById('musicLabel');
+    let musicStarted = false;
+
+    function startMusicAutomatically() {
+      if (musicStarted && !bgMusic.paused) return;
+      bgMusic.volume = 0;
+      const playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          musicStarted = true;
+          musicPill.classList.add('playing');
+          musicLabel.textContent = 'playing our song';
+          let vol = 0;
+          const fade = setInterval(() => {
+            vol = Math.min(0.75, vol + 0.05);
+            bgMusic.volume = vol;
+            if (vol >= 0.75) clearInterval(fade);
+          }, 110);
+        }).catch(() => {
+          musicPill.classList.remove('playing');
+          musicLabel.textContent = 'add song.mp3';
+        });
+      }
+    }
+
+    function toggleBgMusic() {
+      if (bgMusic.paused) {
+        startMusicAutomatically();
+      } else {
+        bgMusic.pause();
+        musicPill.classList.remove('playing');
+        musicLabel.textContent = 'paused';
+      }
+    }
+
+    let opened = false;
+    function openGift() {
+      if (opened) return;
+      opened = true;
+
+      startMusicAutomatically();
+
+      document.getElementById('plushieStage').classList.add('opened');
+      document.getElementById('tapHint').textContent = "opening your letter, Bel...";
+
+      setTimeout(() => {
+        document.getElementById('intro-screen').classList.add('hidden');
+        document.getElementById('mainPage').classList.add('visible');
+        checkReveals();
+      }, 900);
+    }
+
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('in-view');
+      });
+    }, { threshold: 0.08 });
+
+    reveals.forEach(el => obs.observe(el));
+
+    function checkReveals() {
+      reveals.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+          el.classList.add('in-view');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
